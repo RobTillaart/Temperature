@@ -113,6 +113,8 @@ unittest(test_windChill)
   fprintf(stderr, "\n Fahrenheit\n");
   assertEqualFloat( -15.9, WindChill_F_mph (0, 10, true), 0.1);
   assertEqualFloat(-321.8, WindChill_F_mph (0, 10, false), 0.1);
+  assertEqualFloat(  21.2, WindChill_F_mph (30, 10, true), 0.1);
+  assertEqualFloat( -46.9, WindChill_F_mph (-25, 10, true), 0.1);
 
   fprintf(stderr, "\n Celsius\n");
   assertEqualFloat(  -3.3, WindChill_C_kmph(0, 10, true), 0.1);

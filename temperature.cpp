@@ -182,7 +182,7 @@ float WindChill_F_mph(const float Fahrenheit, const float milesPerHour, const bo
   if ((milesPerHour < 3.0) || (Fahrenheit > 50)) return Fahrenheit;
   float windSpeed = milesPerHour;
   if (convert) windSpeed = pow(milesPerHour, 0.16);
-  return 35.74 + 0.6125 * Fahrenheit + (0.4275 * Fahrenheit - 35.75) * windSpeed;
+  return 35.74 + 0.6215 * Fahrenheit + (0.4275 * Fahrenheit - 35.75) * windSpeed;
 }
 
 //  METRIC - standard wind chill formula for Environment Canada
@@ -219,7 +219,7 @@ float seaLevelToAltitude( float pressureSeaLevel, float celsius, float altitude)
 {
   float kelvin = celsius + 273.15;
   //  P = P0 * exp( -g.M.h / (R.T));
-  float factor = -9.80655 * 0.0289644 / 8.31432;
+  float factor = -9.80665 * 0.0289644 / 8.31432;
   factor /= kelvin;
   return pressureSeaLevel * exp(factor * abs(altitude));
 }
@@ -228,7 +228,7 @@ float altitudeToSeaLevel( float pressure, float celsius, float altitude)
 {
   float kelvin = celsius + 273.15;
   //  P = P0 * exp( -g.M.h / (R.T));
-  float factor = 9.80655 * 0.0289644 / 8.31432;
+  float factor = 9.80665 * 0.0289644 / 8.31432;
   factor /= kelvin;
   return pressure / exp(factor * abs(altitude));
 }
